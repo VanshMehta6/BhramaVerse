@@ -1,0 +1,11 @@
+import React from 'react';
+export const BrowserRouter = ({ children }) => children;
+export const Routes = ({ children }) => children;
+export const Route = () => null;
+export const Link = ({ to, children, ...p }) => React.createElement('a', { href: typeof to === 'string' ? to : '#', ...p }, children);
+export const NavLink = Link;
+export const Navigate = () => null;
+export const useParams = () => globalThis.__params || {};
+export const useNavigate = () => () => {};
+export const useLocation = () => ({ pathname: globalThis.__path || '/', search: '', state: null });
+export const useSearchParams = () => [new URLSearchParams(''), () => {}];

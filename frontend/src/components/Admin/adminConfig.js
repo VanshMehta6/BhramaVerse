@@ -1,0 +1,147 @@
+// Schema-driven definitions for the admin content forms. Field `type`s are rendered by ResourceForm.
+const opt = (...v) => v;
+const SPIRITUAL_CATS = opt('scripture', 'core-concept', 'philosophy', 'practice');
+const COSMIC_CATS = opt('cosmology', 'spacetime', 'compact-objects', 'stellar', 'structure', 'dark-universe', 'speculative');
+const published = { name: 'isPublished', label: 'Published (visible to users)', type: 'bool', default: true };
+const archived = { name: 'isArchived', label: 'Archived (hidden from the site, kept for restoring)', type: 'bool', default: false };
+const sources = { name: 'sources', label: 'Sources', type: 'refs', ref: 'sources' };
+
+export const RESOURCES = {
+  chakras: {
+    label: 'Chakras', singular: 'chakra', title: 'englishName',
+    fields: [
+      { name: 'number', label: 'Position (1–7)', type: 'number', required: true, min: 1, max: 7 },
+      { name: 'sanskritName', label: 'Sanskrit name', type: 'text', required: true },
+      { name: 'englishName', label: 'English name', type: 'text', required: true },
+      { name: 'element', label: 'Element', type: 'text' },
+      { name: 'color', label: 'Colour name (modern scheme)', type: 'text' },
+      { name: 'colorCode', label: 'Colour code', type: 'color', required: true },
+      { name: 'colorNote', label: 'Colour note', type: 'textarea' },
+      { name: 'location', label: 'Traditional location', type: 'text' },
+      { name: 'mantra', label: 'Seed mantra', type: 'text' },
+      { name: 'symbolism', label: 'Symbolism', type: 'textarea' },
+      { name: 'description', label: 'Description', type: 'textarea', required: true },
+      { name: 'interpretation', label: 'Interpretation', type: 'textarea' },
+      { name: 'practices', label: 'Traditional practices', type: 'objlist', fields: [{ name: 'title', label: 'Title' }, { name: 'description', label: 'Description', area: true }] },
+      { name: 'disclaimer', label: 'Disclaimer shown to users', type: 'textarea' },
+      { name: 'relatedConcepts', label: 'Related spiritual concepts', type: 'refs', ref: 'spiritual' },
+      sources, published, archived,
+    ],
+  },
+  spiritual: {
+    label: 'Spiritual concepts', singular: 'concept', title: 'name',
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true },
+      { name: 'sanskritName', label: 'Sanskrit term', type: 'text' },
+      { name: 'devanagari', label: 'Devanāgarī', type: 'text' },
+      { name: 'category', label: 'Category', type: 'select', options: SPIRITUAL_CATS, required: true },
+      { name: 'order', label: 'Display order', type: 'number' },
+      { name: 'simpleExplanation', label: 'Simple explanation (max 600 chars)', type: 'textarea', required: true, max: 600 },
+      { name: 'detailedExplanation', label: 'Detailed explanation', type: 'textarea', required: true },
+      { name: 'interpretations', label: 'Interpretations by school', type: 'objlist', fields: [{ name: 'school', label: 'School / tradition' }, { name: 'summary', label: 'Summary', area: true }] },
+      { name: 'textualReferences', label: 'Textual references (locator + paraphrased note; no invented quotes)', type: 'objlist', fields: [{ name: 'work', label: 'Work' }, { name: 'locator', label: 'Locator (e.g. 2.47)' }, { name: 'note', label: 'Note', area: true }] },
+      { name: 'relatedConcepts', label: 'Related concepts', type: 'refs', ref: 'spiritual' },
+      sources, published, archived,
+    ],
+  },
+  cosmic: {
+    label: 'Cosmic phenomena', singular: 'phenomenon', title: 'name',
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true },
+      { name: 'category', label: 'Category', type: 'select', options: COSMIC_CATS, required: true },
+      { name: 'epistemicStatus', label: 'Scientific status', type: 'select', options: opt('established', 'theoretical', 'speculative'), required: true },
+      { name: 'order', label: 'Display order', type: 'number' },
+      { name: 'overview', label: 'Overview', type: 'textarea', required: true },
+      { name: 'scientificExplanation', label: 'Scientific explanation', type: 'textarea' },
+      { name: 'howItWorks', label: 'How it works', type: 'textarea' },
+      { name: 'discoveries', label: 'Important discoveries', type: 'objlist', fields: [{ name: 'year', label: 'Year', number: true }, { name: 'title', label: 'Title' }, { name: 'detail', label: 'Detail', area: true }] },
+      { name: 'evidence', label: 'Evidence / observations (one per line)', type: 'lines' },
+      { name: 'currentUnderstanding', label: 'Current understanding', type: 'textarea' },
+      { name: 'unansweredQuestions', label: 'Open questions (one per line)', type: 'lines' },
+      { name: 'relatedConcepts', label: 'Related phenomena', type: 'refs', ref: 'cosmic' },
+      sources, published, archived,
+    ],
+  },
+  comparisons: {
+    label: 'Comparisons', singular: 'comparison', title: 'title',
+    fields: [
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'spiritualConcept', label: 'Spiritual concept', type: 'ref', ref: 'spiritual', required: true },
+      { name: 'cosmicPhenomenon', label: 'Cosmic phenomenon', type: 'ref', ref: 'cosmic', required: true },
+      { name: 'spiritualSummary', label: 'Spiritual summary', type: 'textarea', required: true },
+      { name: 'scientificSummary', label: 'Scientific summary', type: 'textarea', required: true },
+      { name: 'symbolicSimilarities', label: 'Symbolic similarities (one per line)', type: 'lines' },
+      { name: 'importantDifferences', label: 'Important differences (one per line)', type: 'lines' },
+      { name: 'validityLimits', label: 'Where the comparison stops being valid', type: 'textarea', required: true },
+      { name: 'claims', label: 'Labelled claims', type: 'objlist', fields: [{ name: 'statement', label: 'Statement', area: true }, { name: 'type', label: 'Type', select: opt('established-science', 'traditional-interpretation', 'symbolic-comparison', 'speculative') }] },
+      sources, published, archived,
+    ],
+  },
+  meditation: {
+    label: 'Meditation techniques', singular: 'technique', title: 'name',
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true },
+      { name: 'sanskritName', label: 'Sanskrit term', type: 'text' },
+      { name: 'type', label: 'Type', type: 'select', options: opt('breath', 'mantra', 'mindfulness', 'concentration', 'inquiry', 'visualization', 'relaxation'), required: true },
+      { name: 'difficulty', label: 'Difficulty', type: 'select', options: opt('beginner', 'intermediate', 'advanced') },
+      { name: 'recommendedMinutes', label: 'Recommended minutes', type: 'number', min: 1, max: 180 },
+      { name: 'order', label: 'Display order', type: 'number' },
+      { name: 'traditionalBackground', label: 'Traditional background', type: 'textarea', required: true },
+      { name: 'description', label: 'Description', type: 'textarea', required: true },
+      { name: 'steps', label: 'Steps (one per line)', type: 'lines', required: true },
+      { name: 'precautions', label: 'Precautions (one per line)', type: 'lines' },
+      sources, published, archived,
+    ],
+  },
+  'quiz-questions': {
+    label: 'Quiz questions', singular: 'question', title: 'question',
+    fields: [
+      { name: 'question', label: 'Question', type: 'textarea', required: true },
+      { name: 'options', label: 'Answer options (select the correct one)', type: 'options', required: true },
+      { name: 'category', label: 'Category', type: 'select', options: opt('spiritual', 'cosmic', 'comparison'), required: true },
+      { name: 'difficulty', label: 'Difficulty', type: 'select', options: opt('easy', 'medium', 'hard') },
+      { name: 'explanation', label: 'Explanation shown after grading', type: 'textarea', required: true },
+      sources, published, archived,
+    ],
+  },
+  timeline: {
+    label: 'Timeline events', singular: 'event', title: 'title',
+    fields: [
+      { name: 'order', label: 'Order (unique, 1 = earliest)', type: 'number', required: true },
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'timeLabel', label: 'Time label (e.g. ~13.8 billion years ago)', type: 'text', required: true },
+      { name: 'yearsAgo', label: 'Years ago (approximate, for scale)', type: 'number' },
+      { name: 'isApproximate', label: 'Approximate estimate', type: 'bool', default: true },
+      { name: 'status', label: 'Evidence status', type: 'select', options: opt('established', 'well-supported-model', 'inferred') },
+      { name: 'description', label: 'Description', type: 'textarea', required: true },
+      { name: 'evidence', label: 'Evidence', type: 'textarea' },
+      { name: 'relatedPhenomena', label: 'Related cosmic phenomena', type: 'refs', ref: 'cosmic' },
+      sources,
+    ],
+  },
+  sources: {
+    label: 'Knowledge sources', singular: 'source', title: 'title',
+    fields: [
+      { name: 'key', label: 'Unique key (lowercase, e.g. planck-2018)', type: 'text', required: true },
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'authors', label: 'Author(s) or institution', type: 'text' },
+      { name: 'category', label: 'Source type', type: 'select', options: opt('scripture-translation', 'academic-book', 'journal-paper', 'institution', 'reference-work'), required: true },
+      { name: 'publisher', label: 'Publisher / journal', type: 'text' },
+      { name: 'year', label: 'Publication year', type: 'number' },
+      { name: 'details', label: 'Publication details (volume, pages, edition)', type: 'text' },
+      { name: 'url', label: 'URL (https://…)', type: 'text' },
+    ],
+  },
+  insights: {
+    label: 'Daily insights', singular: 'insight', title: 'title',
+    fields: [
+      { name: 'key', label: 'Unique key', type: 'text', required: true },
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'cosmicInsight', label: 'Cosmic insight', type: 'textarea', required: true },
+      { name: 'spiritualInsight', label: 'Spiritual insight', type: 'textarea', required: true },
+      { name: 'reflectionPrompt', label: 'Reflection prompt', type: 'text' },
+      sources,
+      { name: 'isActive', label: 'Active (included in the daily rotation)', type: 'bool', default: true },
+    ],
+  },
+};

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2D1B4E" />
+    <meta name="description" content="Explore Hindu philosophy and modern cosmology side by side, with carefully explained comparisons, sources and reflection tools." />
+    <meta property="og:site_name" content="BrahmaVerse" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BrahmaVerse: Hindu philosophy and cosmic science" />
+    <meta property="og:description" content="Explore Hindu philosophy and modern cosmology side by side, with sources and clearly stated limits." />
+    <meta name="twitter:card" content="summary" />
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/assets/favicon-16x16.png">
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <title>BrahmaVerse | Explore the Cosmos Within</title>
+  </head>
+  <body>
+    <noscript>
+      <div style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, #0A0A1F 0%, #2D1B4E 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+        font-family: 'Inter', sans-serif;
+      ">
+        <div style="
+          max-width: 500px;
+          padding: 40px;
+          background: rgba(255,255,255,0.1);
+          backdrop-filter: blur(10px);
+          border-radius: 20px;
+          border: 1px solid rgba(139,92,246,0.3);
+        ">
+          <h1 style="
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          ">
+            BrahmaVerse
+          </h1>
+          <p style="color: #fff; font-size: 1.2rem; margin-bottom: 20px; line-height: 1.6;">
+            🌌 Where Cosmic Science Meets Ancient Spiritual Wisdom
+          </p>
+          <p style="color: #9CA3AF; font-size: 1rem; margin-bottom: 30px;">
+            Please enable JavaScript to explore the universe within and without.
+          </p>
+        </div>
+      </div>
+    </noscript>
+    
+    <div id="root"></div>
+    
+    <!-- Loading indicator -->
+    <div id="initial-loader" style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #0A0A1F 0%, #2D1B4E 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out;
+    ">
+      <div style="text-align: center;">
+        <div style="
+          width: 80px;
+          height: 80px;
+          margin: 0 auto 20px;
+          position: relative;
+        ">
+          <div style="
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid rgba(139,92,246,0.1);
+            border-top-color: #8B5CF6;
+            border-right-color: #3B82F6;
+            border-bottom-color: #10B981;
+            border-left-color: #F59E0B;
+            border-radius: 50%;
+            animation: cosmicSpin 2s linear infinite;
+          "></div>
+          <div style="
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #8B5CF6, #3B82F6);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+          "></div>
+        </div>
+        <h2 style="
+          color: #fff;
+          font-size: 1.5rem;
+          margin-bottom: 10px;
+          font-weight: 500;
+          letter-spacing: 2px;
+        ">
+          BrahmaVerse
+        </h2>
+        <p style="color: #9CA3AF; font-size: 1rem; margin-bottom: 20px;">
+          Awakening cosmic consciousness...
+        </p>
+      </div>
+      <style>
+        @keyframes cosmicSpin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+          0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+          50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+      </style>
+    </div>
+
+    <script>
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loader = document.getElementById('initial-loader');
+          if (loader) {
+            loader.style.opacity = '0';
+            setTimeout(function() {
+              loader.style.display = 'none';
+            }, 500);
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+const DISCLAIMER = 'Traditional spiritual teaching; not an established anatomical or medical structure.';
+const NOTE = 'The rainbow colour scheme is a modern (20th-century) popularisation. Classical texts such as the Ṣaṭ-cakra-nirūpaṇa describe different colours for several chakras.';
+const common = { disclaimer: DISCLAIMER, colorNote: NOTE, sources: ['woodroffe-serpent-power', 'white-kiss-of-yogini', 'flood-hinduism'] };
+const meditate = (name, bija) => [{ title: `Seated awareness of the ${name}`, description: `A traditional-style concentration practice: sit comfortably, bring attention to the region associated with the chakra, and silently repeat the seed syllable ${bija} while observing the breath. Practised for a few minutes.` }];
+
+module.exports = [
+  { slug: 'muladhara', number: 1, sanskritName: 'Mūlādhāra', englishName: 'Root Chakra', element: 'Earth (pṛthvī)', color: 'Red', colorCode: '#DC2626', location: 'Base of the spine (perineum)', mantra: 'LAṂ (bīja)',
+    symbolism: 'A four-petalled lotus; in the Ṣaṭ-cakra-nirūpaṇa it contains a square (earth) and the dormant Kuṇḍalinī coiled at its centre.',
+    description: 'The lowest of the seven chakras in the Hatha-yoga and Tantric subtle-body model, associated with the earth element, stability and the foundation of the practice.',
+    interpretation: 'Often read symbolically as grounding, security and basic survival; these psychological readings are modern interpretations layered on the older yogic symbolism.',
+    practices: meditate('Mūlādhāra', 'LAṂ'), related: ['yoga', 'karma'], ...common },
+  { slug: 'svadhisthana', number: 2, sanskritName: 'Svādhiṣṭhāna', englishName: 'Sacral Chakra', element: 'Water (āpas)', color: 'Orange', colorCode: '#EA580C', location: 'Lower abdomen / near the genitals', mantra: 'VAṂ (bīja)',
+    symbolism: 'A six-petalled lotus associated with the water element and a crescent moon in classical depictions.',
+    description: 'The second chakra, linked in the texts with the water element and with the subtle foundations of desire and enjoyment.',
+    interpretation: 'Modern readings connect it with emotion, pleasure and creativity; classical sources focus more on its ritual and meditative symbolism.',
+    practices: meditate('Svādhiṣṭhāna', 'VAṂ'), related: ['gunas', 'yoga'], ...common },
+  { slug: 'manipura', number: 3, sanskritName: 'Maṇipūra', englishName: 'Solar Plexus Chakra', element: 'Fire (agni)', color: 'Yellow', colorCode: '#CA8A04', location: 'Navel / upper abdomen', mantra: 'RAṂ (bīja)',
+    symbolism: 'A ten-petalled lotus, "city of jewels", with a downward-pointing triangle of fire.',
+    description: 'The third chakra, associated with the fire element, digestive fire in the yogic body and with vital energy (prāṇa) distribution.',
+    interpretation: 'Often read as will, vitality and self-direction in modern practice.',
+    practices: meditate('Maṇipūra', 'RAṂ'), related: ['gunas', 'karma'], ...common },
+  { slug: 'anahata', number: 4, sanskritName: 'Anāhata', englishName: 'Heart Chakra', element: 'Air (vāyu)', color: 'Green', colorCode: '#16A34A', location: 'Centre of the chest', mantra: 'YAṂ (bīja)',
+    symbolism: 'A twelve-petalled lotus with two interlaced triangles (a hexagram form). The name means "unstruck", referring to inner sound (nāda).',
+    description: 'The fourth chakra, at the midpoint of the seven, associated with the air element and with the seat of the self (jīvātman) in many yogic texts.',
+    interpretation: 'Often interpreted as compassion, devotion and balance between the lower and higher centres.',
+    practices: meditate('Anāhata', 'YAṂ'), related: ['atman', 'bhagavad-gita'], ...common },
+  { slug: 'vishuddha', number: 5, sanskritName: 'Viśuddha', englishName: 'Throat Chakra', element: 'Ether / space (ākāśa)', color: 'Blue', colorCode: '#2563EB', location: 'Throat', mantra: 'HAṂ (bīja)',
+    symbolism: 'A sixteen-petalled lotus, each petal bearing a Sanskrit vowel in classical depictions.',
+    description: 'The fifth chakra, associated with the ether element, sound and purification ("viśuddha" means "especially pure").',
+    interpretation: 'Often interpreted as truthful speech and self-expression.',
+    practices: meditate('Viśuddha', 'HAṂ'), related: ['yoga', 'vedas'], ...common },
+  { slug: 'ajna', number: 6, sanskritName: 'Ājñā', englishName: 'Third Eye Chakra', element: 'Mind / light (traditions vary)', color: 'Indigo', colorCode: '#4F46E5', location: 'Between the eyebrows', mantra: 'OṂ (praṇava)',
+    symbolism: 'A two-petalled lotus; "ājñā" means "command", commonly explained as the point where the practitioner receives guidance from the teacher or inner awareness.',
+    description: 'The sixth chakra, associated with the mind (manas) and intellect, and a common focal point of meditation.',
+    interpretation: 'Often interpreted as insight and concentration; "third eye" language is a modern popular gloss, not a classical term.',
+    practices: meditate('Ājñā', 'OṂ'), related: ['atman', 'yoga'], ...common },
+  { slug: 'sahasrara', number: 7, sanskritName: 'Sahasrāra', englishName: 'Crown Chakra', element: 'Beyond the elements', color: 'Violet', colorCode: '#9333EA', location: 'Crown of the head', mantra: 'OṂ or silence (traditions vary)',
+    symbolism: 'The "thousand-petalled" lotus, the highest centre where Kuṇḍalinī-Śakti is said to unite with Śiva in classical Tantric texts.',
+    description: 'The seventh chakra, usually described as transcending the elements and as the site of union of individual and supreme consciousness.',
+    interpretation: 'Read philosophically as a symbol for liberation (mokṣa) or non-dual awareness; it is a symbol within a yogic map, not a physical organ.',
+    practices: meditate('Sahasrāra', 'OṂ'), related: ['moksha', 'brahman'], ...common },
+];
